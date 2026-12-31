@@ -28,24 +28,21 @@ export const dictEn = {
   },
   hero: {
     eyebrow: "AVAILABLE FOR INTERESTING PROJECTS",
-    titleOpening: "A little curiosity.",
-    titleMiddle: "A lot of",
-    titleAccent: "building.",
-    introName: "Hey, I’m Derek.",
+    titleOpening: "Turning ideas",
+    titleAccent: "into useful things.",
     intro:
       "A full-stack engineer turning complex problems into useful apps, developer tools, and AI workflows.",
     explore: "Explore my work",
     location: "Based in Ho Chi Minh City, Vietnam",
     newYearGreeting: "Happy New Year",
     newYearWish: "Here’s to a year of building things that matter.",
-    caption: "Engineer. Maker. Always learning.",
   },
   stack: {
     heading: "MY EVERYDAY TOOLKIT",
   },
   work: {
     eyebrow: "SELECTED WORK",
-    title: "Built to be useful.",
+    title: "Projects I’ve built.",
     intro:
       "Small tools. Real problems. A few things I’ve designed, built, and put out into the world.",
     filterLabel: "Filter projects",
@@ -134,24 +131,21 @@ export const dictVi = {
   },
   hero: {
     eyebrow: "SẴN SÀNG CHO DỰ ÁN THÚ VỊ",
-    titleOpening: "Một chút tò mò.",
-    titleMiddle: "Thật nhiều",
-    titleAccent: "sáng tạo.",
-    introName: "Chào, mình là Derek.",
+    titleOpening: "Biến ý tưởng",
+    titleAccent: "thành sản phẩm hữu ích.",
     intro:
       "Kỹ sư full-stack, biến những bài toán phức tạp thành ứng dụng, công cụ cho dev và workflow AI hữu ích.",
     explore: "Khám phá sản phẩm",
     location: "Tại TP. Hồ Chí Minh, Việt Nam",
     newYearGreeting: "Chúc mừng năm mới",
     newYearWish: "Một năm mới, tiếp tục tạo ra những điều có ích.",
-    caption: "Kỹ sư. Người sáng tạo. Luôn học hỏi.",
   },
   stack: {
     heading: "CÔNG CỤ MỖI NGÀY",
   },
   work: {
     eyebrow: "SẢN PHẨM NỔI BẬT",
-    title: "Tạo ra để hữu ích.",
+    title: "Những sản phẩm mình xây dựng.",
     intro:
       "Công cụ nhỏ, bài toán thật. Những sản phẩm mình thiết kế, phát triển và chia sẻ với mọi người.",
     filterLabel: "Lọc sản phẩm",

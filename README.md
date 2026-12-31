@@ -1,6 +1,6 @@
 # derekin.tech
 
-Derek Nguyen’s personal portfolio, built with React 18 and Vite 5. The 2027 editorial refresh uses warm ivory, charcoal, copper accents, and a champagne-gold New Year greeting with local project previews.
+Derek Nguyen’s personal portfolio, built with React 18 and Vite 5. The 2027 editorial refresh uses a cool cloud-white, midnight-blue, cobalt and mint palette, with an integrated New Year hero and local project previews.
 
 ## Development
 

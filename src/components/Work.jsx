@@ -89,12 +89,12 @@ export default function Work() {
               </div>
               <div className="project-meta">
                 <div>
+                  <span className="project-category">{t(project.tag)}</span>
                   <h3>{project.name}</h3>
                   <p>{t(project.description)}</p>
                 </div>
                 <span className="project-arrow"><ArrowIcon /></span>
               </div>
-              <span className="project-category">{t(project.tag)}</span>
             </a>
           </article>
         ))}
