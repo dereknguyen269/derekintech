@@ -1,353 +1,104 @@
 import { ArrowIcon } from "./icons.jsx";
 import { t } from "../i18n.js";
 import { useState } from "react";
+
+const projects = [
+  {
+    name: "Thetoolover",
+    category: "web",
+    href: "https://thetoolover.com",
+    image: "/assets/thetoolover.png",
+    description: "work.tooloverDescription",
+    tag: "work.tooloverTag",
+    style: "toolover",
+    width: 1300,
+    height: 799,
+  },
+  {
+    name: "MarkLens",
+    category: "extension",
+    href: "https://chromewebstore.google.com/detail/fphbhjcdilnnjgefioifeecgdpgapmmp",
+    image: "/assets/marklens.png",
+    description: "work.marklensDescription",
+    tag: "work.extension",
+    style: "marklens",
+    width: 440,
+    height: 280,
+  },
+  {
+    name: "Sheetback",
+    category: "web",
+    href: "https://sheetback.top",
+    image: "/assets/sheetback.png",
+    description: "work.sheetbackDescription",
+    tag: "work.sheetbackTag",
+    style: "sheetback",
+    width: 1298,
+    height: 830,
+  },
+  {
+    name: "Sound Pilot",
+    category: "extension",
+    href: "https://chromewebstore.google.com/detail/gedkelfdgmnhjgkjhkbcndjlpoafpkcp",
+    image: "/assets/sound-pilot.svg",
+    description: "work.soundDescription",
+    tag: "work.soundTag",
+    style: "soundpilot",
+    width: 1280,
+    height: 800,
+  },
+];
+const filters = [
+  ["all", "work.all"],
+  ["web", "work.web"],
+  ["extension", "work.extension"],
+];
+
 export default function Work() {
   const [filter, setFilter] = useState("all");
+  const visible = projects.filter((project) => filter === "all" || filter === project.category);
+
   return (
-    <>
-      <section className="section container" id="work">
-        <span id="apps" className="anchor-alias" aria-hidden="true"></span>
-        <div className="section-title">
-          <div>
-            <div className="eyebrow section-kicker">
-              <span>01 /</span>
-              <span>{t("work.eyebrow")}</span>
-            </div>
-
-            <h2>{t("work.title")}</h2>
-          </div>
-
-          <p>{t("work.intro")}</p>
+    <section className="section container" id="work">
+      <span id="apps" className="anchor-alias" aria-hidden="true"></span>
+      <div className="section-title">
+        <div>
+          <div className="eyebrow section-kicker">{t("work.eyebrow")}</div>
+          <h2>{t("work.title")}</h2>
         </div>
-
-        <div className="work-toolbar">
-          <div className="filters" role="group" aria-label="Filter projects">
-            <button
-              className={`filter${filter === "all" ? " active" : ""}`}
-              data-filter="all"
-              aria-pressed={filter === "all"}
-              onClick={() => setFilter("all")}
-            >
-              <span>{t("work.all")}</span>
-              <small>04</small>
+        <p>{t("work.intro")}</p>
+      </div>
+      <div className="work-toolbar">
+        <div className="filters" role="group" aria-label={t("work.filterLabel")}>
+          {filters.map(([value, key]) => (
+            <button key={value} type="button" className={`filter${filter === value ? " active" : ""}`}
+              aria-pressed={filter === value} onClick={() => setFilter(value)}>
+              {t(key)}
             </button>
-            <button
-              className={`filter${filter === "web" ? " active" : ""}`}
-              data-filter="web"
-              aria-pressed={filter === "web"}
-              onClick={() => setFilter("web")}
-            >
-              {t("work.web")}
-            </button>
-            <button
-              className={`filter${filter === "extension" ? " active" : ""}`}
-              data-filter="extension"
-              aria-pressed={filter === "extension"}
-              onClick={() => setFilter("extension")}
-            >
-              {t("work.extension")}
-            </button>
-          </div>
-          <span
-            className="work-count mono"
-            aria-live="polite"
-          >{`${filter === "all" ? 4 : 2} ${t("work.count")}`}</span>
+          ))}
         </div>
-
-        <div className="project-grid">
-          <article
-            className="project"
-            data-category="web"
-            hidden={filter !== "all" && filter !== "web"}
-          >
-            <a
-              className="project-image toolover"
-              href="https://thetoolover.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit thetoolover.com"
-            >
-              <div className="image-top">
-                <span>WEB APPLICATION</span>
-                <span className="image-arrow">
-                  <ArrowIcon />
-                </span>
+        <span className="work-count" aria-live="polite">{visible.length} {t("work.count")}</span>
+      </div>
+      <div className="project-grid">
+        {visible.map((project) => (
+          <article className="project" key={project.name}>
+            <a className="project-link" href={project.href} target="_blank" rel="noopener noreferrer">
+              <div className={`project-image ${project.style}`}>
+                <img src={project.image} alt="" width={project.width} height={project.height}
+                  loading="lazy" decoding="async" />
               </div>
-
-              <div className="browser-frame">
-                <div className="browser-address">
-                  <span>● ● ●</span>
-                  <span>thetoolover.com</span>
-                  <span>
-                    <ArrowIcon />
-                  </span>
+              <div className="project-meta">
+                <div>
+                  <h3>{project.name}</h3>
+                  <p>{t(project.description)}</p>
                 </div>
-                <img
-                  src="/assets/thetoolover.png"
-                  alt="Thetoolover developer tools homepage"
-                  width="1300"
-                  height="799"
-                  loading="lazy"
-                />
+                <span className="project-arrow"><ArrowIcon /></span>
               </div>
-              <span className="image-caption">
-                Less busywork. More building.
-              </span>
+              <span className="project-category">{t(project.tag)}</span>
             </a>
-            <div className="project-meta">
-              <div>
-                <h3>
-                  <a
-                    href="https://thetoolover.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Thetoolover{" "}
-                    <span>
-                      <ArrowIcon />
-                    </span>
-                  </a>
-                </h3>
-
-                <p>{t("work.tooloverDescription")}</p>
-              </div>
-              <span className="pill">{t("work.tooloverTag")}</span>
-            </div>
           </article>
-
-          <article
-            className="project"
-            data-category="extension"
-            hidden={filter !== "all" && filter !== "extension"}
-          >
-            <a
-              className="project-image marklens"
-              href="https://chromewebstore.google.com/detail/fphbhjcdilnnjgefioifeecgdpgapmmp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View MarkLens in the Chrome Web Store"
-            >
-              <div className="image-top">
-                <span>CHROME EXTENSION</span>
-                <span className="image-arrow">
-                  <ArrowIcon />
-                </span>
-              </div>
-
-              <div className="marklens-composition">
-                <div className="markdown-code">
-                  <span>README.md</span>
-                  <p>
-                    <b># Make it clear.</b>
-                    <br />
-                    <br />
-                    Write. Preview. Share.
-                    <br />
-                    <br />
-                    <i>
-                      - [x] Instant rendering
-                      <br />- [x] Offline first
-                      <br />- [x] Your flow
-                    </i>
-                  </p>
-                </div>
-
-                <div className="markdown-preview">
-                  <div className="md-icon">
-                    M<span>↙</span>
-                  </div>
-                  <strong>MarkLens</strong>
-                  <span>Markdown, beautifully.</span>
-                  <div className="md-lines">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </div>
-                  <small>Clean Markdown. Anywhere.</small>
-                </div>
-              </div>
-            </a>
-            <div className="project-meta">
-              <div>
-                <h3>
-                  <a
-                    href="https://chromewebstore.google.com/detail/fphbhjcdilnnjgefioifeecgdpgapmmp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    MarkLens{" "}
-                    <span>
-                      <ArrowIcon />
-                    </span>
-                  </a>
-                </h3>
-
-                <p>{t("work.marklensDescription")}</p>
-              </div>
-              <span className="pill">Offline first</span>
-            </div>
-          </article>
-
-          <article
-            className="project"
-            data-category="web"
-            hidden={filter !== "all" && filter !== "web"}
-          >
-            <a
-              className="project-image sheetback"
-              href="https://sheetback.top"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit sheetback.top"
-            >
-              <div className="image-top">
-                <span>WEB APPLICATION</span>
-                <span className="image-arrow">
-                  <ArrowIcon />
-                </span>
-              </div>
-
-              <div className="browser-frame">
-                <div className="browser-address">
-                  <span>● ● ●</span>
-                  <span>sheetback.top</span>
-                  <span>
-                    <ArrowIcon />
-                  </span>
-                </div>
-                <img
-                  src="/assets/sheetback.png"
-                  alt="Sheetback spreadsheet utilities homepage"
-                  width="1298"
-                  height="830"
-                  loading="lazy"
-                />
-              </div>
-              <span className="image-caption">Your data. Your browser.</span>
-            </a>
-            <div className="project-meta">
-              <div>
-                <h3>
-                  <a
-                    href="https://sheetback.top"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Sheetback{" "}
-                    <span>
-                      <ArrowIcon />
-                    </span>
-                  </a>
-                </h3>
-
-                <p>{t("work.sheetbackDescription")}</p>
-              </div>
-              <span className="pill">{t("work.sheetbackTag")}</span>
-            </div>
-          </article>
-
-          <article
-            className="project"
-            data-category="extension"
-            hidden={filter !== "all" && filter !== "extension"}
-          >
-            <a
-              className="project-image soundpilot"
-              href="https://chromewebstore.google.com/detail/gedkelfdgmnhjgkjhkbcndjlpoafpkcp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Sound Pilot in the Chrome Web Store"
-            >
-              <div className="image-top">
-                <span>CHROME EXTENSION</span>
-                <span className="image-arrow">
-                  <ArrowIcon />
-                </span>
-              </div>
-
-              <div className="sound-composition">
-                <span className="sound-orbit orbit-one"></span>
-                <span className="sound-orbit orbit-two"></span>
-                <div className="sound-ui">
-                  <div className="sound-title">
-                    <span className="sound-symbol">≋</span>
-                    <strong>Sound Pilot</strong>
-                    <span>•••</span>
-                  </div>
-
-                  <div className="waveform" aria-hidden="true">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </div>
-
-                  <div className="sound-volume">
-                    <span>BOOST YOUR AUDIO</span>
-                    <strong>
-                      200<span>%</span>
-                    </strong>
-                  </div>
-
-                  <div className="sound-slider">
-                    <i></i>
-                  </div>
-
-                  <div className="sound-focus">
-                    <span>◉   Focus mode</span>
-                    <span className="switch-visual"></span>
-                  </div>
-                </div>
-                <span className="sound-caption">Find your focus.</span>
-              </div>
-            </a>
-            <div className="project-meta">
-              <div>
-                <h3>
-                  <a
-                    href="https://chromewebstore.google.com/detail/gedkelfdgmnhjgkjhkbcndjlpoafpkcp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Sound Pilot{" "}
-                    <span>
-                      <ArrowIcon />
-                    </span>
-                  </a>
-                </h3>
-
-                <p>{t("work.soundDescription")}</p>
-              </div>
-              <span className="pill">{t("work.soundTag")}</span>
-            </div>
-          </article>
-        </div>
-      </section>
-    </>
+        ))}
+      </div>
+    </section>
   );
 }

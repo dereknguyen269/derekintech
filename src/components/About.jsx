@@ -6,7 +6,6 @@ export default function About() {
       <section className="section container about-section" id="about">
         <div className="about-side">
           <div className="eyebrow section-kicker">
-            <span>03 /</span>
             <span>{t("about.eyebrow")}</span>
           </div>
 

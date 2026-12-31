@@ -10,7 +10,7 @@ import Footer from "./components/Footer.jsx";
 
 export default function App() {
   useEffect(() => {
-    const links = document.querySelectorAll(".desktop-nav a");
+    const links = document.querySelectorAll(".desktop-nav a, .nav-contact");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -25,7 +25,7 @@ export default function App() {
       },
       { rootMargin: "-15% 0px -60% 0px" },
     );
-    ["work", "opensource", "about", "contact"].forEach((id) =>
+    ["top", "work", "opensource", "about", "contact"].forEach((id) =>
       observer.observe(document.getElementById(id)),
     );
     return () => observer.disconnect();
