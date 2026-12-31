@@ -14,7 +14,7 @@ export default function Header() {
         menuRef.current?.focus();
       }
     };
-    const query = matchMedia("(min-width: 701px)");
+    const query = matchMedia("(min-width: 901px)");
     const onResize = (e) => {
       if (e.matches) setMenuOpen(false);
     };
@@ -32,7 +32,7 @@ export default function Header() {
       </a>
       <header>
         <div className="container nav">
-          <a className="brand" href="#top" aria-label="Derek Nguyen home">
+          <a className="brand" href="#top" aria-label={t("nav.home")}>
             <span className="brand-mark" aria-hidden="true">
               d
               <span>
@@ -43,7 +43,7 @@ export default function Header() {
               derek<span className="brand-light">in.tech</span>
             </span>
           </a>
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label={t("nav.main")}>
             <a href="#work">{t("nav.work")}</a>
             <a href="#opensource">{t("nav.opensource")}</a>
             <a href="#about">{t("nav.about")}</a>
@@ -57,7 +57,7 @@ export default function Header() {
               lang={isVi ? "en" : "vi"}
               aria-label={t("nav.language")}
             >
-              {isVi ? "VI" : "EN"} <span aria-hidden="true">⌄</span>
+              {isVi ? "EN" : "VI"}
             </a>
             <button
               className="theme"
@@ -75,7 +75,9 @@ export default function Header() {
                 strokeWidth="1.6"
                 aria-hidden="true"
               >
-                <path d="M20 15.6A8.6 8.6 0 0 1 8.4 4 8.6 8.6 0 1 0 20 15.6Z"></path>
+                {theme === "dark" ? (
+                  <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>
+                ) : <path d="M20 15.6A8.6 8.6 0 0 1 8.4 4 8.6 8.6 0 1 0 20 15.6Z" />}
               </svg>
             </button>
             <a className="nav-contact" href="#contact">
@@ -102,7 +104,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           className="mobile-nav"
-          aria-label="Mobile navigation"
+          aria-label={t("nav.mobile")}
           hidden={!menuOpen}
         >
           <a href="#work" onClick={() => setMenuOpen(false)}>

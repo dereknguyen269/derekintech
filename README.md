@@ -1,6 +1,6 @@
 # derekin.tech
 
-Derek Nguyen’s personal portfolio, built with React 18 and Vite 5. The editorial redesign uses warm ivory, charcoal, orange accents, large project previews, and a responsive builder’s workspace illustration.
+Derek Nguyen’s personal portfolio, built with React 18 and Vite 5. The 2027 editorial refresh uses a cool cloud-white, midnight-blue, cobalt and mint palette, with an integrated New Year hero and local project previews.
 
 ## Development
 
@@ -31,4 +31,4 @@ npm run preview
 - `src/index.css` — visual tokens and responsive styles.
 - `public/assets/` — project images, portrait, favicon, and self-hosted Manrope fonts.
 
-Manrope is licensed under SIL OFL; see `public/assets/OFL-Manrope.txt`. Georgia uses the visitor’s system font. MarkLens and Sound Pilot showcase compositions are illustrations of their features rather than live screenshots. Thetoolover and Sheetback use existing product screenshots.
+Manrope is licensed under SIL OFL; see `public/assets/OFL-Manrope.txt`. Georgia uses the visitor’s system font. MarkLens and Sound Pilot use the existing promotional artwork. Thetoolover and Sheetback use existing product screenshots. The 2027 greeting is contained in the hero component and can be replaced independently of the rest of the portfolio.

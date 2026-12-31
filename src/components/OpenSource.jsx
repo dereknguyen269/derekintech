@@ -9,7 +9,6 @@ export default function OpenSource() {
           <div className="section-title">
             <div>
               <div className="eyebrow section-kicker">
-                <span>02 /</span>
                 <span>{t("opensource.eyebrow")}</span>
               </div>
 
